@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>modern login · light & dark</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- theme toggle (top right) -->
+  <button class="theme-toggle" id="themeToggle" aria-label="switch theme" title="switch theme">
+    <i class="fas fa-moon" id="themeIcon"></i>
+  </button>
+
+  <!-- login card -->
+  <main class="login-card">
+    <h2>
+      <span class="icon-wrap"><i class="fas fa-lock"></i></span>
+      welcome
+    </h2>
+    <p class="subhead">sign in to your account</p>
+
+    <form id="loginForm" novalidate>
+      <!-- email -->
+      <div class="input-group">
+        <label for="email">email / username</label>
+        <div class="input-wrapper">
+          <i class="fas fa-envelope field-icon"></i>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="username" value="kimseng@user.com" spellcheck="false">
+        </div>
+        <div class="error-msg" id="emailError">
+          <i class="fas fa-circle-exclamation"></i> <span>enter a valid email</span>
+        </div>
+      </div>
+
+      <!-- password -->
+      <div class="input-group">
+        <label for="password">password</label>
+        <div class="input-wrapper">
+          <i class="fas fa-key field-icon"></i>
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" value="password123">
+          <button type="button" class="toggle-pw" id="togglePwBtn" aria-label="toggle password visibility">
+            <i class="fas fa-eye-slash" id="eyeIcon"></i>
+          </button>
+        </div>
+        <div class="error-msg" id="passwordError">
+          <i class="fas fa-circle-exclamation"></i> <span>password must be at least 6 characters</span>
+        </div>
+      </div>
+
+      <!-- submit -->
+      <button type="submit" class="login-btn" id="loginBtn">
+        <span>log in</span> <i class="fas fa-arrow-right-to-bracket"></i>
+      </button>
+
+      <!-- status banner -->
+      <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+        <i class="fas fa-circle-check" id="statusIcon"></i>
+        <span id="statusMessage"></span>
+      </div>
+    </form>
+
+    <!-- extra links -->
+    <div class="divider">or</div>
+    <div class="login-options">
+      <a href="#" id="forgotLink"><i class="fas fa-question-circle"></i> forgot?</a>
+      <a href="#" id="signupLink"><i class="fas fa-user-plus"></i> sign up</a>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
